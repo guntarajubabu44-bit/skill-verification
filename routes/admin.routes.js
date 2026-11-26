@@ -1,0 +1,20 @@
+import { Router } from 'express';
+import adminController from '../controllers/admin.controller.js';
+import { protect } from '../middleware/auth.middleware.js';
+import { authorize } from '../middleware/role.middleware.js';
+import { validate } from '../middleware/validate.middleware.js';
+import { adminUserUpdateSchema, moderateChallengeSchema, resolveDisputeSchema } from '../validators/admin.validator.js';
+
+const router = Router();
+router.use(protect, authorize('admin'));
+router.get('/users', adminController.users);
+router.patch('/users/:id', validate(adminUserUpdateSchema), adminController.updateUser);
+router.patch('/verifiers/:id/approve', adminController.approveVerifier);
+router.patch('/challenges/:id/moderate', validate(moderateChallengeSchema), adminController.moderateChallenge);
+router.get('/disputes', adminController.disputes);
+router.patch('/disputes/:id/resolve', validate(resolveDisputeSchema), adminController.resolveDispute);
+router.get('/analytics', adminController.analytics);
+router.get('/payments', adminController.payments);
+router.get('/credentials', adminController.credentials);
+router.get('/audit-logs', adminController.auditLogs);
+export default router;
