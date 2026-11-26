@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #0FB5B5;
+  --color-primary-dark: #0A8B8B;
+  --color-accent: #FF8C42;
+  --color-accent-dark: #D96A25;
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-danger: #EF4444;
+  --color-info: #3B82F6;
+  --color-surface-app: #F8FAFC;
+  --color-surface-card: #FFFFFF;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-surface-app);
+  color: #0F172A;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+/* Ensure accessible tap target sizes */
+button, 
+a, 
+input, 
+select {
+  min-height: 44px;
+}
+
+/* High Contrast Mode for outdoor tablet visibility & WCAG AAA contrast */
+html.high-contrast {
+  filter: contrast(1.15);
+}
+
+html.high-contrast button,
+html.high-contrast input,
+html.high-contrast select,
+html.high-contrast [role="button"] {
+  border-width: 2px !important;
+  border-color: #0f172a !important;
+}
+
+html.high-contrast .border-slate-200,
+html.high-contrast .border-slate-100 {
+  border-color: #64748b !important;
+}
+
+/* Accessible Focus indicators */
+:focus-visible {
+  outline: 3px solid #0FB5B5 !important;
+  outline-offset: 2px !important;
+}
+
+/* Text Size scaling */
+html.text-size-large {
+  font-size: 18px;
+}
+
+html.text-size-xlarge {
+  font-size: 20px;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

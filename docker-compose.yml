@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aarogya-drishti-api
+    restart: unless-stopped
+    ports:
+      - '5000:5000'
+    environment:
+      - PORT=5000
+      - NODE_ENV=production
+      - MONGODB_URI=mongodb://mongo:27017/aarogya_drishti_prod
+      - JWT_ACCESS_SECRET=docker-production-access-secret-32-chars-min!
+      - JWT_REFRESH_SECRET=docker-production-refresh-secret-32-chars-min!
+      - FIELD_ENCRYPTION_KEY=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+      - CORS_ORIGIN=http://localhost:3000,http://localhost:5173
+      - UPLOAD_DIR=/app/private-uploads
+      - LIVEKIT_API_KEY=devkey
+      - LIVEKIT_API_SECRET=secret0123456789abcdef0123456789abcdef
+    volumes:
+      - uploads_data:/app/private-uploads
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks:
+      - aarogya-network
+
+  mongo:
+    image: mongo:7.0
+    container_name: aarogya-drishti-mongo
+    restart: unless-stopped
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ['CMD', 'mongosh', '--eval', 'db.adminCommand("ping")']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - aarogya-network
+
+volumes:
+  mongo_data:
+  uploads_data:
+
+networks:
+  aarogya-network:
+    driver: bridge
